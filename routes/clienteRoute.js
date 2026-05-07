@@ -5,7 +5,8 @@ const router = Router() /// INSTÂNCIA
 //CRUD
 
 router.get("/clientes" , (req, res) => {
-    res.send("Cliente consultado com sucesso!")
+    const respcontroller = clienteController.buscar()
+    res.send(respcontroller)
 })
 
 router.post("/clientes" , (req, res) => {

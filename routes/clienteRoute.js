@@ -5,17 +5,27 @@ const router = Router() /// INSTÂNCIA
 //CRUD
 
 router.get("/clientes" , (req, res) => {
-    const respcontroller = clienteController.buscar()
-    res.send(respcontroller)
+   const respcontroller = clienteController.buscar()
+
+    respcontroller.then(clientes => res.status(200).json(clientes))
+            .catch(error => res.status(400).json(error.message) )
 })
 
 router.post("/clientes" , (req, res) => {
-    res.send("Cliente cadastrado com sucesso!")
+    const novoCliente = req.body
+    const cliente = clienteController.criar(novoCliente)
+
+    cliente.then(clienteInserido => res.status(201).json(clienteInserido))
+            .catch(error => res.status(400).json(error.message) )
 })
 
 router.put("/cliente:id" , (req, res) => {
     const {id} = req.params
-    res.send(`Cliente atualizado com sucesso! ${id}`)
+    const clienteAtualizado = req.body
+    const clienteAtualizar  = clienteController.alterar (clienteAtualizado, id)
+    
+    clienteAtualizado.then(resultAtualizado => res.status(201).json(resultAtualizado))
+            .catch(error => res.status(400).json(error.message) )
 })
 
 router.delete("/cliente:id" , (req, res) => {

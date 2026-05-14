@@ -2,14 +2,17 @@ const clienteModel = require ("../models/clienteModel")
 
 class clienteController {
     buscar(){
-        return clienteModel.listar()
+       return clienteModel.listar()
     }
 
-    criar(){
-        return "criação realizada com sucesso."
+    criar(novoCliente){
+        return clienteModel.criar(novoCliente)
     }
 
-    alterar(){
-        return "alterando o cliente com o código" + id + "com"
+    alterar(clienteAtualizado, id){
+        return clienteModel.atualizar(clienteAtualizado, id)
+    }
+    apagar(clienteExclusao, id){
+        return clienteModel.deletar(id)
     }
 }

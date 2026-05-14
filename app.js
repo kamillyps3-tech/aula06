@@ -7,6 +7,9 @@ const router = require ("./routes/moduleRotule.js")
 const conexao = require ("./connection/connection.js")
 const table = require ("./connection/tables.js")
 
+app.use(express.json()) // altera o formato json
+app.use(express.urlencoded({extended: true})) //aceita o formato urlencoded
+
 table.init(conexao)
 router(app)
 

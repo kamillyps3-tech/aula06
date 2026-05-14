@@ -30,7 +30,11 @@ router.put("/cliente:id" , (req, res) => {
 
 router.delete("/cliente:id" , (req, res) => {
     const {id} = req.params
-    res.send(`Cliente removido com sucesso! ${id}`)
+    const clienteDeletado = req.body
+    const clienteDeletar = clienteController.apagar(clienteDeletado, id)
+
+    clienteDeletar.then(clienteDeletado => res.status(200).json(clienteDeletado))
+            .catch(error => res.status(400).json(error.message))
 })
 
 module.exports = router

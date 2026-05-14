@@ -16,3 +16,4 @@ class clienteController {
         return clienteModel.deletar(id)
     }
 }
+module.exports = new clienteController()
